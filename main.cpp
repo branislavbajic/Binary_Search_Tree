@@ -1,0 +1,78 @@
+#include <iostream>
+#include <memory>
+
+#include "bst.h"
+
+int main() {
+
+    std::unique_ptr<BST> bst = std::make_unique<BST>();
+
+    bool finished = false;
+    int choice;
+
+
+    while (!finished) {
+        system("cls");
+        std::cout << "\tStablo binarnog pretraživanja" << std::endl;
+        std::cout << "\n1 - Uvoz stabla" << std::endl;
+        std::cout << "2 - Dodavanje elementa" << std::endl;
+        std::cout << "3 - Brisane elementa" << std::endl;
+        std::cout << "4 - Pretraga" << std::endl;
+        std::cout << "0 - Kraj rada" << std::endl;
+
+        std::cout << "\nIzbor: ";
+        std::cin >> choice;
+
+        try {
+            switch (choice) {
+
+                case 1:
+                    system("cls");
+
+
+                    system("pause");
+                    break;
+
+                case 2:
+                    system("cls");
+
+
+                    system("pause");
+                    break;
+
+                case 4:
+                    system("cls");
+
+
+                    system("pause");
+                    break;
+
+                case 5:
+                    system("cls");
+
+
+                    system("pause");
+                    break;
+
+                case 0:
+                    system("cls");
+                    finished = true;
+                    std::cout << "Hvala na koriscenju!" << std::endl;
+                    break;
+
+                default:
+                    system("cls");
+                    std::cout << "Nepostojeca opcija!" << std::endl;
+                    system("pause");
+                    break;
+            }
+        }
+        catch (std::exception& e) {
+            std::cout << e.what() << std::endl;
+            system("pause");
+        }
+
+    }
+
+    return 0;
+}
