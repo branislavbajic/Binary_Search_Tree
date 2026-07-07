@@ -9,15 +9,17 @@ int main() {
 
     bool finished = false;
     int choice;
+    std::string name;
 
 
     while (!finished) {
         system("cls");
-        std::cout << "\tStablo binarnog pretraživanja" << std::endl;
+        std::cout << "\tStablo binarnog pretrazivanja" << std::endl;
         std::cout << "\n1 - Uvoz stabla" << std::endl;
         std::cout << "2 - Dodavanje elementa" << std::endl;
         std::cout << "3 - Brisane elementa" << std::endl;
         std::cout << "4 - Pretraga" << std::endl;
+        std::cout << "5 - Ispis stabla" << std::endl;
         std::cout << "0 - Kraj rada" << std::endl;
 
         std::cout << "\nIzbor: ";
@@ -29,6 +31,12 @@ int main() {
                 case 1:
                     system("cls");
 
+                    std::cout << "Naziv fajla sa stablom: ";
+                    std::cin >> name;
+
+                    bst->restoreFromFile(name);
+
+                    std::cout << "Stablo je uspesno uvezeno.\n" << std::endl;
 
                     system("pause");
                     break;
@@ -50,6 +58,7 @@ int main() {
                 case 5:
                     system("cls");
 
+                    bst->printLevelOrder();
 
                     system("pause");
                     break;

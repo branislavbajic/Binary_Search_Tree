@@ -9,17 +9,28 @@
 
 class BST {
 
-public:
-    BST();
+    public:
+        BST();
 
-private:
-    struct Node {
-        int data;
-        std::unique_ptr<Node> left;
-        std::unique_ptr<Node> right;
-    };
+        void restoreFromFile(const std::string&);
+        void printLevelOrder();
 
-    std::unique_ptr<Node> root; // is nullptr by default
+    private:
+        struct Node {
+            int data;
+            std::unique_ptr<Node> left;
+            std::unique_ptr<Node> right;
+
+            explicit Node(int val) : data(val), left(nullptr), right(nullptr) {}
+        };
+
+        // fields
+        std::unique_ptr<Node> root; // is nullptr by default
+        unsigned int number_of_nodes;
+
+        // Helper methods
+
+        void _preorderRestore(std::unique_ptr<Node>&, std::fstream&);
 
 };
 
