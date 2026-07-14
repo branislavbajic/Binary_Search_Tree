@@ -9,15 +9,11 @@
 
 #include "bst.h"
 
-BST::BST() = default;
+BST::BST() : root(nullptr), number_of_nodes(0) {};
 
 void BST::restoreFromFile(const std::string &filename) {
 
     std::fstream ifs;
-
-    if (root != nullptr) {
-        throw std::logic_error("Cvorovi se mogu uvesti samo kada je stablo prazno!");
-    }
 
     ifs.open(filename, std::ios::in);
 
@@ -31,7 +27,32 @@ void BST::restoreFromFile(const std::string &filename) {
 
 }
 
-void BST::printLevelOrder() {
+bool BST::search(int key) const {
+
+    Node* curr = root.get();
+
+    while (curr != nullptr) {
+        if (curr->data == key) {
+            return true;
+        }
+
+        if (key < curr->data) {
+            curr = curr->left.get();
+        }
+        else {
+            curr = curr->right.get();
+        }
+    }
+
+    return false;
+
+}
+
+unsigned int BST::getNumberOfElements() const {
+    return number_of_nodes;
+}
+
+void BST::printLevelOrder() const {
 
     std::queue<Node*> q;
     Node* curr = root.get();

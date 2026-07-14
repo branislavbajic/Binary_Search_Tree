@@ -13,7 +13,13 @@ class BST {
         BST();
 
         void restoreFromFile(const std::string&);
-        void printLevelOrder();
+        bool search(int) const;
+
+        // getters
+        unsigned int getNumberOfElements() const;
+
+        // printing methods
+        void printLevelOrder() const;
 
     private:
         struct Node {

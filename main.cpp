@@ -8,7 +8,7 @@ int main() {
     std::unique_ptr<BST> bst = std::make_unique<BST>();
 
     bool finished = false;
-    int choice;
+    int choice, value;
     std::string name;
 
 
@@ -31,12 +31,17 @@ int main() {
                 case 1:
                     system("cls");
 
-                    std::cout << "Naziv fajla sa stablom: ";
-                    std::cin >> name;
+                    if (bst->getNumberOfElements() != 0) {
+                        std::cout << "Cvorovi se mogu uvesti samo kada je stablo prazno!\n" << std::endl;
+                    }
+                    else {
+                        std::cout << "Naziv fajla sa stablom: ";
+                        std::cin >> name;
 
-                    bst->restoreFromFile(name);
+                        bst->restoreFromFile(name);
 
-                    std::cout << "Stablo je uspesno uvezeno.\n" << std::endl;
+                        std::cout << "Stablo je uspesno uvezeno.\n" << std::endl;
+                    }
 
                     system("pause");
                     break;
@@ -44,13 +49,21 @@ int main() {
                 case 2:
                     system("cls");
 
-
                     system("pause");
                     break;
 
                 case 4:
                     system("cls");
 
+                    std::cout << "Vrednost elementa: ";
+                    std::cin >> value;
+
+                    if (bst->search(value)) {
+                        std::cout << "\nVrednost postoji u stablu." << std::endl;
+                    }
+                    else {
+                        std::cout << "\nVrednost nije nadjena u stablu" << std::endl;
+                    }
 
                     system("pause");
                     break;
