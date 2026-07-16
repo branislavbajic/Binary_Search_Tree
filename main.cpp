@@ -19,7 +19,8 @@ int main() {
         std::cout << "2 - Dodavanje elementa" << std::endl;
         std::cout << "3 - Brisane elementa" << std::endl;
         std::cout << "4 - Pretraga" << std::endl;
-        std::cout << "5 - Ispis stabla" << std::endl;
+        std::cout << "5 - Minimalna i maksmimalna vrednost" << std::endl;
+        std::cout << "6 - Ispis stabla" << std::endl;
         std::cout << "0 - Kraj rada" << std::endl;
 
         std::cout << "\nIzbor: ";
@@ -69,6 +70,14 @@ int main() {
                     break;
 
                 case 5:
+                    system("cls");
+
+                    bst->findMinMax();
+
+                    system("pause");
+                    break;
+
+                case 6:
                     system("cls");
 
                     bst->printLevelOrder();

@@ -14,6 +14,7 @@ class BST {
 
         void restoreFromFile(const std::string&);
         bool search(int) const;
+        void findMinMax() const;
 
         // getters
         unsigned int getNumberOfElements() const;

@@ -11,6 +11,10 @@
 
 BST::BST() : root(nullptr), number_of_nodes(0) {};
 
+unsigned int BST::getNumberOfElements() const {
+    return number_of_nodes;
+}
+
 void BST::restoreFromFile(const std::string &filename) {
 
     std::fstream ifs;
@@ -48,8 +52,30 @@ bool BST::search(int key) const {
 
 }
 
-unsigned int BST::getNumberOfElements() const {
-    return number_of_nodes;
+void BST::findMinMax() const {
+
+    if (root == nullptr) {
+        throw std::logic_error("Stablo je prazno!");
+    }
+
+    Node* curr;
+
+    curr = root.get();
+
+    while (curr->left != nullptr) {
+        curr = curr->left.get();
+    }
+
+    std::cout << "Minimalna vrednost: " << curr->data << std::endl;
+
+    curr = root.get();
+
+    while (curr->right != nullptr) {
+        curr = curr->right.get();
+    }
+
+    std::cout << "Maksimalna vrednost: " << curr->data << std::endl;
+
 }
 
 void BST::printLevelOrder() const {
