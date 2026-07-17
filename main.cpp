@@ -3,6 +3,16 @@
 
 #include "bst.h"
 
+void clearScreen() {
+    std::cout << "\033[2J\033[1;1H";
+}
+
+void waitForInput() {
+    std::cout << "\nPritisni Enter za nastavak...";
+    std::cin.ignore();
+    std::cin.get();
+}
+
 int main() {
 
     std::unique_ptr<BST> bst = std::make_unique<BST>();
@@ -13,7 +23,7 @@ int main() {
 
 
     while (!finished) {
-        system("cls");
+        clearScreen();
         std::cout << "\tStablo binarnog pretrazivanja" << std::endl;
         std::cout << "\n1 - Uvoz stabla" << std::endl;
         std::cout << "2 - Dodavanje elementa" << std::endl;
@@ -30,7 +40,7 @@ int main() {
             switch (choice) {
 
                 case 1:
-                    system("cls");
+                    clearScreen();
 
                     if (bst->getNumberOfElements() != 0) {
                         std::cout << "Cvorovi se mogu uvesti samo kada je stablo prazno!\n" << std::endl;
@@ -44,17 +54,17 @@ int main() {
                         std::cout << "Stablo je uspesno uvezeno.\n" << std::endl;
                     }
 
-                    system("pause");
+                    waitForInput();
                     break;
 
                 case 2:
-                    system("cls");
+                    clearScreen();
 
-                    system("pause");
+                    waitForInput();
                     break;
 
                 case 4:
-                    system("cls");
+                    clearScreen();
 
                     std::cout << "Vrednost elementa: ";
                     std::cin >> value;
@@ -66,41 +76,41 @@ int main() {
                         std::cout << "\nVrednost nije nadjena u stablu" << std::endl;
                     }
 
-                    system("pause");
+                    waitForInput();
                     break;
 
                 case 5:
-                    system("cls");
+                    clearScreen();
 
                     bst->findMinMax();
 
-                    system("pause");
+                    waitForInput();
                     break;
 
                 case 6:
-                    system("cls");
+                    clearScreen();
 
                     bst->printLevelOrder();
 
-                    system("pause");
+                    waitForInput();
                     break;
 
                 case 0:
-                    system("cls");
+                    clearScreen();
                     finished = true;
                     std::cout << "Hvala na koriscenju!" << std::endl;
                     break;
 
                 default:
-                    system("cls");
+                    clearScreen();
                     std::cout << "Nepostojeca opcija!" << std::endl;
-                    system("pause");
+                    waitForInput();
                     break;
             }
         }
         catch (std::exception& e) {
             std::cout << e.what() << std::endl;
-            system("pause");
+            waitForInput();
         }
 
     }

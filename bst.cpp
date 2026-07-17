@@ -80,21 +80,26 @@ void BST::findMinMax() const {
 
 void BST::printLevelOrder() const {
 
-    std::queue<Node*> q;
-    Node* curr = root.get();
-
-    if (curr != nullptr) {
-        q.push(curr);
+    if (number_of_nodes == 0) {
+        std::cout << "Stablo je prazno!";
     }
+    else {
+        std::cout << "Level order traversal: ";
 
-    std::cout << "Level order traversal: ";
+        std::queue<Node*> q;
+        Node* curr = root.get();
 
-    while (!q.empty()) {
-        Node* elem = q.front();
-        q.pop();
-        std::cout << elem->data << " ";
-        if (elem->left) q.push(elem->left.get());
-        if (elem->right) q.push(elem->right.get());
+        if (curr != nullptr) {
+            q.push(curr);
+        }
+
+        while (!q.empty()) {
+            Node* elem = q.front();
+            q.pop();
+            std::cout << elem->data << " ";
+            if (elem->left) q.push(elem->left.get());
+            if (elem->right) q.push(elem->right.get());
+        }
     }
 
     std::cout << std::endl;
