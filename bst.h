@@ -9,12 +9,42 @@
 
 class BST {
 
+    // private struct, defined here to be visible to iterator
+    struct Node {
+        int data;
+        std::unique_ptr<Node> left;
+        std::unique_ptr<Node> right;
+        Node* parent;
+
+        explicit Node(int val, Node* p) : data(val), left(nullptr), right(nullptr), parent(p) {}
+    };
+
     public:
+        // public wrapper around private Node
+        class Iterator {
+            public:
+                int& operator*() const { return current->data; }
+                int* operator->() const { return &(current->data); }
+                bool operator==(const Iterator& other) const { return current == other.current; }
+                bool operator!=(const Iterator& other) const { return current != other.current; }
+
+            private:
+                Node* current;
+                friend class BST; // BST u svojim metodama mora da pristupa nekim privatnim stvarima Iteratora
+
+                explicit Iterator(Node* n) : current(n) {}
+        };
+
         BST();
 
         void restoreFromFile(const std::string&);
-        bool search(int) const;
-        void findMinMax() const;
+
+        // Iterator begin() const;
+        Iterator end() const;
+
+        Iterator search(int) const;
+        Iterator findMin() const;
+        Iterator findMax() const;
 
         // getters
         unsigned int getNumberOfElements() const;
@@ -23,21 +53,12 @@ class BST {
         void printLevelOrder() const;
 
     private:
-        struct Node {
-            int data;
-            std::unique_ptr<Node> left;
-            std::unique_ptr<Node> right;
-
-            explicit Node(int val) : data(val), left(nullptr), right(nullptr) {}
-        };
-
         // fields
         std::unique_ptr<Node> root; // is nullptr by default
         unsigned int number_of_nodes;
 
         // Helper methods
-
-        void _preorderRestore(std::unique_ptr<Node>&, std::fstream&);
+        void _preorderRestore(std::unique_ptr<Node>&, Node*, std::fstream&);
 
 };
 

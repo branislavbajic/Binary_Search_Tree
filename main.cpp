@@ -69,7 +69,7 @@ int main() {
                     std::cout << "Vrednost elementa: ";
                     std::cin >> value;
 
-                    if (bst->search(value)) {
+                    if (bst->search(value) != bst->end()) {
                         std::cout << "\nVrednost postoji u stablu." << std::endl;
                     }
                     else {
@@ -82,7 +82,13 @@ int main() {
                 case 5:
                     clearScreen();
 
-                    bst->findMinMax();
+                    if (bst->getNumberOfElements() == 0) {
+                        std::cout << "Stablo je prazno!" << std::endl;
+                    }
+                    else {
+                        std::cout << "Minimalna vrednost: " << *bst->findMin() << std::endl;
+                        std::cout << "Maksimalna vrednost: " << *bst->findMax() << std::endl;
+                    }
 
                     waitForInput();
                     break;

@@ -25,37 +25,41 @@ void BST::restoreFromFile(const std::string &filename) {
         throw std::runtime_error("Nije moguce otvoriti fajl " + filename);
     }
 
-    _preorderRestore(root, ifs);
+    _preorderRestore(root, nullptr, ifs);
 
     ifs.close();
 
 }
 
-bool BST::search(int key) const {
+BST::Iterator BST::end() const {
+    return Iterator(nullptr);
+}
 
-    Node* curr = root.get();
+BST::Iterator BST::search(int key) const {
 
-    while (curr != nullptr) {
-        if (curr->data == key) {
-            return true;
+    Node* current = root.get();
+
+    while (current != nullptr) {
+        if (current->data == key) {
+            return Iterator(current);
         }
 
-        if (key < curr->data) {
-            curr = curr->left.get();
+        if (key < current->data) {
+            current = current->left.get();
         }
         else {
-            curr = curr->right.get();
+            current = current->right.get();
         }
     }
 
-    return false;
+    return end();
 
 }
 
-void BST::findMinMax() const {
+BST::Iterator BST::findMin() const {
 
     if (root == nullptr) {
-        throw std::logic_error("Stablo je prazno!");
+        return Iterator(nullptr);
     }
 
     Node* curr;
@@ -66,7 +70,17 @@ void BST::findMinMax() const {
         curr = curr->left.get();
     }
 
-    std::cout << "Minimalna vrednost: " << curr->data << std::endl;
+    return Iterator(curr);
+
+}
+
+BST::Iterator BST::findMax() const {
+
+    if (root == nullptr) {
+        return Iterator(nullptr);
+    }
+
+    Node* curr;
 
     curr = root.get();
 
@@ -74,7 +88,7 @@ void BST::findMinMax() const {
         curr = curr->right.get();
     }
 
-    std::cout << "Maksimalna vrednost: " << curr->data << std::endl;
+    return Iterator(curr);
 
 }
 
@@ -108,7 +122,7 @@ void BST::printLevelOrder() const {
 
 // Helper methods
 
-void BST::_preorderRestore(std::unique_ptr<Node>& node, std::fstream& ifs) {
+void BST::_preorderRestore(std::unique_ptr<Node>& node, Node* parent, std::fstream& ifs) {
 
     std::string val;
 
@@ -118,9 +132,9 @@ void BST::_preorderRestore(std::unique_ptr<Node>& node, std::fstream& ifs) {
         return;
     }
 
-    node = std::make_unique<Node>(std::stoi(val));
+    node = std::make_unique<Node>(std::stoi(val), parent);
     number_of_nodes++;
-    _preorderRestore(node->left, ifs);
-    _preorderRestore(node->right, ifs);
+    _preorderRestore(node->left, node.get(), ifs);
+    _preorderRestore(node->right, node.get(), ifs);
 
 }
