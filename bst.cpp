@@ -58,37 +58,76 @@ BST::Iterator BST::search(int key) const {
 
 BST::Iterator BST::findMin() const {
 
-    if (root == nullptr) {
-        return Iterator(nullptr);
-    }
+    Node* min_elem = _findMin(root.get());
 
-    Node* curr;
-
-    curr = root.get();
-
-    while (curr->left != nullptr) {
-        curr = curr->left.get();
-    }
-
-    return Iterator(curr);
+    return Iterator(min_elem);
 
 }
 
 BST::Iterator BST::findMax() const {
 
-    if (root == nullptr) {
-        return Iterator(nullptr);
+    Node* max_elem = _findMax(root.get());
+
+    return Iterator(max_elem);
+
+}
+
+BST::Iterator BST::findPredecessor(const int key) const {
+
+    Node* elem = search(key).current;
+
+    if (elem == nullptr) {
+        throw std::logic_error("Element ne postoji u stablu!");
     }
 
-    Node* curr;
+    Node* prev = nullptr;
+    if (elem->left != nullptr) {
+        // ima levog sina
+        prev = _findMax(elem->left.get());;
+    }
+    else {
+        Node* curr = elem;
+        while (curr->parent != nullptr) {
+            if (curr->parent->right.get() == curr) {
+                prev = curr->parent;
+                break;
+            }
 
-    curr = root.get();
-
-    while (curr->right != nullptr) {
-        curr = curr->right.get();
+            curr = curr->parent;
+        }
     }
 
-    return Iterator(curr);
+    return Iterator(prev);
+
+
+}
+
+BST::Iterator BST::findSuccessor(int key) const {
+
+    Node* elem = search(key).current;
+
+    if (elem == nullptr) {
+        throw std::logic_error("Element ne postoji u stablu!");
+    }
+
+    Node* succ = nullptr;
+    if (elem->right != nullptr) {
+        // ima desnog sina
+        succ = _findMin(elem->right.get());
+    }
+    else {
+        Node* curr = elem;
+        while (curr->parent != nullptr) {
+            if (curr->parent->left.get() == curr) {
+                succ = curr->parent;
+                break;
+            }
+
+            curr = curr->parent;
+        }
+    }
+
+    return Iterator(succ);
 
 }
 
@@ -136,5 +175,37 @@ void BST::_preorderRestore(std::unique_ptr<Node>& node, Node* parent, std::fstre
     number_of_nodes++;
     _preorderRestore(node->left, node.get(), ifs);
     _preorderRestore(node->right, node.get(), ifs);
+
+}
+
+BST::Node* BST::_findMin(Node* _root) const {
+
+    if (root == nullptr) {
+        return nullptr;
+    }
+
+    Node* curr = _root;
+
+    while (curr->left != nullptr) {
+        curr = curr->left.get();
+    }
+
+    return curr;
+
+}
+
+BST::Node* BST::_findMax(Node* _root) const {
+
+    if (root == nullptr) {
+        return nullptr;
+    }
+
+    Node* curr = _root;
+
+    while (curr->right != nullptr) {
+        curr = curr->right.get();
+    }
+
+    return curr;
 
 }

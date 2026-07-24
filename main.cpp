@@ -30,7 +30,8 @@ int main() {
         std::cout << "3 - Brisane elementa" << std::endl;
         std::cout << "4 - Pretraga" << std::endl;
         std::cout << "5 - Minimalna i maksmimalna vrednost" << std::endl;
-        std::cout << "6 - Ispis stabla" << std::endl;
+        std::cout << "6 - Pronalazak prethodnika i sledbenika" << std::endl;
+        std::cout << "7 - Ispis stabla" << std::endl;
         std::cout << "0 - Kraj rada" << std::endl;
 
         std::cout << "\nIzbor: ";
@@ -94,6 +95,29 @@ int main() {
                     break;
 
                 case 6:
+                    clearScreen();
+
+                    std::cout << "Vrednost elementa: ";
+                    std::cin >> value;
+
+                    if (auto it = bst->findPredecessor(value); it != bst->end()) {
+                        std::cout << "Prethodnik: " << *it << std::endl;
+                    }
+                    else {
+                        std::cout << "Prethodnik: Nema"; std::cout << std::endl;
+                    }
+
+                    if (auto it = bst->findSuccessor(value); it != bst->end()) {
+                        std::cout << "Sledbenik: " << *it << std::endl;
+                    }
+                    else {
+                        std::cout << "Sledbenik: Nema"; std::cout << std::endl;
+                    }
+
+                    waitForInput();
+                    break;
+
+                case 7:
                     clearScreen();
 
                     bst->printLevelOrder();

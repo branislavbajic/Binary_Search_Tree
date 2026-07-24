@@ -24,9 +24,17 @@ class BST {
         class Iterator {
             public:
                 int& operator*() const { return current->data; }
-                int* operator->() const { return &(current->data); }
+                //int* operator->() const { return &(current->data); }
                 bool operator==(const Iterator& other) const { return current == other.current; }
                 bool operator!=(const Iterator& other) const { return current != other.current; }
+
+                Iterator left() const {
+                    return Iterator(current->left.get());
+                }
+
+                Iterator right() const {
+                    return Iterator(current->right.get());
+                }
 
             private:
                 Node* current;
@@ -45,6 +53,8 @@ class BST {
         Iterator search(int) const;
         Iterator findMin() const;
         Iterator findMax() const;
+        Iterator findPredecessor(int) const;
+        Iterator findSuccessor(int) const;
 
         // getters
         unsigned int getNumberOfElements() const;
@@ -59,6 +69,8 @@ class BST {
 
         // Helper methods
         void _preorderRestore(std::unique_ptr<Node>&, Node*, std::fstream&);
+        Node* _findMin(Node*) const;
+        Node* _findMax(Node*) const;
 
 };
 
