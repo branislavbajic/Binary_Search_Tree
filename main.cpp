@@ -61,6 +61,13 @@ int main() {
                 case 2:
                     clearScreen();
 
+                    std::cout << "Vrednost elementa: ";
+                    std::cin >> value;
+
+                    bst->insert(value);
+
+                    std::cout << "Element je uspesno dodat u stablo" << std::endl;
+
                     waitForInput();
                     break;
 

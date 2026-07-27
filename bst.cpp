@@ -131,6 +131,44 @@ BST::Iterator BST::findSuccessor(int key) const {
 
 }
 
+void BST::insert(int value) {
+
+    std::unique_ptr<Node> new_node = std::make_unique<Node>(value, nullptr);
+
+    Node* prev = nullptr;
+    Node* curr = root.get();
+
+    while (curr != nullptr) {
+
+        if (curr->data == value) {
+            throw std::logic_error("Element vec postoji u stablu!");
+        }
+
+        prev = curr;
+        if (value < curr->data) {
+            curr = curr->left.get();
+        }
+        else {
+            curr = curr->right.get();
+        }
+
+    }
+
+    if (prev == nullptr) {
+        root = std::move(new_node);
+    }
+    else {
+        new_node->parent = prev;
+        if (value < prev->data) {
+            prev->left = std::move(new_node);
+        }
+        else {
+            prev->right = std::move(new_node);
+        }
+    }
+
+}
+
 void BST::printLevelOrder() const {
 
     if (number_of_nodes == 0) {

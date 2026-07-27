@@ -21,10 +21,9 @@ class BST {
 
     public:
         // public wrapper around private Node
-        class Iterator {
+        class [[nodiscard]] Iterator {
             public:
                 int& operator*() const { return current->data; }
-                //int* operator->() const { return &(current->data); }
                 bool operator==(const Iterator& other) const { return current == other.current; }
                 bool operator!=(const Iterator& other) const { return current != other.current; }
 
@@ -56,8 +55,10 @@ class BST {
         Iterator findPredecessor(int) const;
         Iterator findSuccessor(int) const;
 
+        void insert(int);
+
         // getters
-        unsigned int getNumberOfElements() const;
+        [[nodiscard]] unsigned int getNumberOfElements() const;
 
         // printing methods
         void printLevelOrder() const;
