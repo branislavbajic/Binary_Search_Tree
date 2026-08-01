@@ -56,6 +56,7 @@ class BST {
         Iterator findSuccessor(int) const;
 
         void insert(int);
+        void deleteElement(int);
 
         // getters
         [[nodiscard]] unsigned int getNumberOfElements() const;

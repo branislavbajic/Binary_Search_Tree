@@ -169,6 +169,86 @@ void BST::insert(int value) {
 
 }
 
+void BST::deleteElement(int value) {
+
+    Node* current = root.get();
+
+    while (current != nullptr) {
+        if (current->data == value) {
+            break;
+        }
+
+        if (value < current->data) {
+            current = current->left.get();
+        }
+        else {
+            current = current->right.get();
+        }
+    }
+
+    if (current == nullptr) {
+        throw std::logic_error("Element ne postoji u stablu!");
+    }
+
+    // Leaf
+    if (current->left == nullptr && current->right == nullptr) {
+        if (current == current->parent->left.get()) {
+            current->parent->left = nullptr;
+        }
+        else {
+            current->parent->right = nullptr;
+        }
+    }
+    else
+    // One son
+    if ((current->left == nullptr && current->right != nullptr) || (current->left != nullptr && current->right == nullptr)) {
+
+        if (current == current->parent->left.get()) {
+            if (current->left != nullptr) {
+                current->left->parent = current->parent;
+                current->parent->left = std::move(current->left);
+            }
+            else {
+                current->right->parent = current->parent;
+                current->parent->left = std::move(current->right);
+            }
+        }
+        else {
+            if (current->left != nullptr) {
+                current->left->parent = current->parent;
+                current->parent->right = std::move(current->left);
+            }
+            else {
+                current->right->parent = current->parent;
+                current->parent->right = std::move(current->right);
+            }
+        }
+    }
+    else
+    // Both sons
+    if (current->left != nullptr && current->right != nullptr) {
+
+        Node* succ = _findMin(current->right.get());
+
+        current->data = succ->data;
+
+        if (succ->right != nullptr) {
+            succ->right->parent = succ->parent;
+        }
+
+        if (succ == succ->parent->left.get()) {
+            succ->parent->left = std::move(succ->right);
+        }
+        else {
+            succ->parent->right = std::move(succ->right);
+        }
+
+    }
+
+    number_of_nodes--;
+
+}
+
 void BST::printLevelOrder() const {
 
     if (number_of_nodes == 0) {

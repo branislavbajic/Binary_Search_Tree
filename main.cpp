@@ -71,6 +71,19 @@ int main() {
                     waitForInput();
                     break;
 
+                case 3:
+                    clearScreen();
+
+                    std::cout << "Vrednost elementa: ";
+                    std::cin >> value;
+
+                    bst->deleteElement(value);
+
+                    std::cout << "Element je uspesno uklonjen iz stabla" << std::endl;
+
+                    waitForInput();
+                    break;
+
                 case 4:
                     clearScreen();
 
