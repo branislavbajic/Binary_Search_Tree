@@ -190,59 +190,36 @@ void BST::deleteElement(int value) {
         throw std::logic_error("Element ne postoji u stablu!");
     }
 
-    // Leaf
-    if (current->left == nullptr && current->right == nullptr) {
-        if (current == current->parent->left.get()) {
-            current->parent->left = nullptr;
-        }
-        else {
-            current->parent->right = nullptr;
-        }
-    }
-    else
-    // One son
-    if ((current->left == nullptr && current->right != nullptr) || (current->left != nullptr && current->right == nullptr)) {
-
-        if (current == current->parent->left.get()) {
-            if (current->left != nullptr) {
-                current->left->parent = current->parent;
-                current->parent->left = std::move(current->left);
-            }
-            else {
-                current->right->parent = current->parent;
-                current->parent->left = std::move(current->right);
-            }
-        }
-        else {
-            if (current->left != nullptr) {
-                current->left->parent = current->parent;
-                current->parent->right = std::move(current->left);
-            }
-            else {
-                current->right->parent = current->parent;
-                current->parent->right = std::move(current->right);
-            }
-        }
-    }
-    else
     // Both sons
     if (current->left != nullptr && current->right != nullptr) {
-
         Node* succ = _findMin(current->right.get());
-
         current->data = succ->data;
 
-        if (succ->right != nullptr) {
-            succ->right->parent = succ->parent;
-        }
+        current = succ;
+    }
 
-        if (succ == succ->parent->left.get()) {
-            succ->parent->left = std::move(succ->right);
-        }
-        else {
-            succ->parent->right = std::move(succ->right);
-        }
+    // sigurno nema vise od jednog sina
+    std::unique_ptr<Node> child = nullptr;
+    if (current->left != nullptr) {
+        // mozda je preskocen prethodni if, pa eventualno ima levog sina
+        child = std::move(current->left);
+    }
+    else if (current->right != nullptr) {
+        child = std::move(current->right);
+    }
 
+    if (child != nullptr) {
+        child->parent = current->parent;
+    }
+
+    if (current->parent == nullptr) {
+        root = std::move(child); // resava problem dereferenciranja root->parent pointera koji ne postoji
+    }
+    else if (current == current->parent->left.get()) {
+        current->parent->left = std::move(child);
+    }
+    else {
+        current->parent->right = std::move(child);
     }
 
     number_of_nodes--;
