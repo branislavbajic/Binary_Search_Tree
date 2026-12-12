@@ -1,5 +1,23 @@
-# JetBrains IDE konfiguracija
-.idea/
-
-# Sve CMake build lokacije (Debug, Release, Profile, itd.)
+# Build i zavisnosti
+build/
 cmake-build-*/
+out/
+_deps/
+
+# IDE i Editor konfiguracije
+.idea/
+.vscode/
+
+# Kompajlirani binarni fajlovi i tekstualni za beleškama
+*.exe
+*.dll
+*.so
+*.lib
+*.a
+*.obj
+*.o
+*.txt
+
+# Operativni sistem
+.DS_Store
+Thumbs.db
