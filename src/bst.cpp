@@ -167,6 +167,8 @@ void BST::insert(int value) {
         }
     }
 
+    number_of_nodes++;
+
 }
 
 void BST::deleteElement(int value) {
