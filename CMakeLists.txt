@@ -26,6 +26,7 @@ add_executable(unit_tests
 )
 
 target_link_libraries(unit_tests PRIVATE Catch2::Catch2WithMain)
+target_include_directories(unit_tests PRIVATE src)
 
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 include(Catch)
