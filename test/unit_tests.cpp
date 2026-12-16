@@ -133,7 +133,7 @@ TEST_CASE("Predecessor and successor are correct") {
 
 }
 
-TEST_CASE("Predecessor and successor throw for missing elements") {
+TEST_CASE("Predecessor and successor throw exception for missing elements") {
 
     BST bst;
 
@@ -177,6 +177,50 @@ TEST_CASE("BST restores preorder structure from a temporary file") {
     REQUIRE(bst.search(8) != bst.end());
     REQUIRE(*bst.findPredecessor(10) == 8);
     REQUIRE(*bst.findSuccessor(3) == 4);
+
+}
+
+
+// Element deletion
+
+TEST_CASE("BST deletes elements correctly") {
+
+    BST bst;
+
+    bst.insert(8);
+    bst.insert(3);
+    bst.insert(10);
+    bst.insert(14);
+    bst.insert(1);
+    bst.insert(6);
+    bst.insert(7);
+    bst.insert(13);
+    bst.insert(4);
+
+    SECTION("Leaf node") {
+        bst.deleteElement(4);
+        REQUIRE(bst.getNumberOfElements() == 8);
+        REQUIRE(bst.search(4) == bst.end());
+    }
+
+    SECTION("Node with one child") {
+        bst.deleteElement(10);
+        REQUIRE(bst.getNumberOfElements() == 8);
+        REQUIRE(bst.search(10) == bst.end());
+        REQUIRE(*bst.findPredecessor(13) == 8);
+    }
+
+    SECTION("Node with two children") {
+        bst.deleteElement(3);
+        REQUIRE(bst.getNumberOfElements() == 8);
+        REQUIRE(bst.search(3) == bst.end());
+        REQUIRE(*bst.findPredecessor(4) == 1);
+        REQUIRE(*bst.findSuccessor(1) == 4);
+    }
+
+    SECTION("Exception for missing elements") {
+        REQUIRE_THROWS_AS(bst.deleteElement(100), std::logic_error);
+    }
 
 }
 
